@@ -1,0 +1,6 @@
+import {readdir,readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+async function scan(dir){for(const ent of await readdir(dir,{withFileTypes:true})){const path=dir+'/'+ent.name;if(ent.isDirectory())await scan(path);else if(/\.(js|json|html|map)$/.test(path)){const s=await readFile(path,'utf8');for(const secret of ['43297440','4,32,97,440','₹4.33','chappidiramcharan18@gmail.com','gsrconstructionsgtl@gmail.com','ravikiran.j12345@gmail.com','3% · calculation basis'])assert.ok(!s.includes(secret),'Owner-only data found in client output: '+path);}}}
+await scan('dist/client');console.log('PASS: owner contract values and identity are absent from downloadable client assets');
+async function noContractValue(dir){for(const ent of await readdir(dir,{withFileTypes:true})){const path=dir+'/'+ent.name;if(ent.isDirectory())await noContractValue(path);else if(/\.(js|json|html|map)$/.test(path)){const s=await readFile(path,'utf8');for(const removed of ['43297440','4,32,97,440','₹4.33','contractValue','contractDisplay'])assert.ok(!s.includes(removed),'Removed contract value found in deployed output: '+path);}}}
+await noContractValue('dist');console.log('PASS: contract value removed from server and client deployment');
