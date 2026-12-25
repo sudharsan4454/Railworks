@@ -27,7 +27,7 @@ Daily progress uses explicit daily entries when available, otherwise differences
 
 ## Not connected
 
-No WhatsApp API, OCR, AI extraction, recurring notifications, payroll payout, bank access or external billing submission. The app records and reviews entries; it never executes payments. No offline submission queue. CSV export is not a full backup/restore facility.
+The optional WhatsApp Cloud API pilot (see [setup and testing](WHATSAPP-PILOT.md)) receives direct messages and bill images/PDFs from registered numbers into an owner-only inbox. No live connection is configured by default. No OCR, AI extraction, recurring notifications, payroll payout, bank access or external billing submission. The app records and reviews entries; it never executes payments. No offline submission queue. CSV export is not a full backup/restore facility.
 
 ## Development
 
